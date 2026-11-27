@@ -1,0 +1,10 @@
+selenium>=4.26,<5
+python-dotenv>=1.0,<2
+httpx>=0.28,<1
+
+phonenumbers>=9,<10
+
+# Telegram account API reader and saved report photos / login QR.
+Telethon>=1.45,<2
+Pillow>=12,<13
+qrcode>=8,<9

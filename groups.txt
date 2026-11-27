@@ -1,0 +1,2 @@
+# Add one Facebook group URL per line.
+# Use only groups you can access; this public copy has no configured groups.

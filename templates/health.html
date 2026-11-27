@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מצב המערכת והקבוצות · מעקב דירות</title><style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1c2930; background: #f3f5f6; line-height: 1.5; font-size: 16px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: #155744; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #267bca; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    header { padding: 32px max(24px, calc((100vw - 1240px) / 2)); background: #173b36; color: #fff; }
+    .eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #bfddd3; font-weight: 700; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.025em; }
+    header p { max-width: 75ch; margin: 0; color: #d8e8e2; font-size: .9rem; }
+    main { max-width: 1288px; margin: auto; padding: 24px 24px 64px; }
+    .site-nav { display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px; }
+    .site-nav a { padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:650;border:1px solid #cbdad5; }
+    .site-nav a[aria-current="page"] { background:#173b36;color:white;border-color:#173b36; }
+    .health-summary { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0; }
+    .health-metric,.health-note { background:#fff;border:1px solid #d7e1e2;border-radius:10px;padding:18px; }
+    .health-metric strong { display:block;font-size:1.6rem; }
+    .health-metric span,.health-table small { display:block;color:#52666a;font-size:.78rem; }
+    .health-note { margin:16px 0;font-size:.86rem;line-height:1.65; }
+    .health-note p { margin:8px 0;max-width:100ch; }
+    .health-columns { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+    .health-table-wrap { overflow-x:auto;border:1px solid #d7e1e2;border-radius:10px;background:#fff;margin:16px 0 24px; }
+    .health-table { width:100%;border-collapse:collapse;font-size:.82rem; }
+    .health-table th,.health-table td { padding:14px 12px;text-align:start;border-bottom:1px solid #e3e9e7;vertical-align:top; }
+    .health-table thead { background:#eaf1ed;color:#314e43; }
+    .health-table tbody tr:last-child>* { border-bottom:0; }
+    .health-table tbody tr:hover { background:#f6f9f7; }
+    .health-table small { margin-top:5px;white-space:nowrap;font-weight:400; }
+    #health h3 { font-size:1rem;margin:20px 0 8px; }
+    @media(max-width:650px) { .health-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } .health-columns { grid-template-columns:1fr;gap:0; } .health-table { min-width:800px; } }
+    footer { color: #536668; font-size: .78rem; border-top: 1px solid #d6e1df; padding-top: 22px; margin-top: 35px; line-height: 1.7; }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style></head>
+<body><header><div class="eyebrow">מעקב אחר קבוצות דירות</div><h1>מצב המערכת והקבוצות</h1><p>יעילות הסריקה, אמינות ותרומת הקבוצות. עודכן: ${generated_at}.</p></header>
+<main><nav class="site-nav" aria-label="ניווט ראשי"><a href="${listings_href}">מודעות</a><a href="health.html" aria-current="page">מצב המערכת והקבוצות</a></nav>
+<section id="health">${health_html}</section><footer>תמונת מצב בעת יצירת הדוח. לצפייה בדירות אפשר לחזור לעמוד המודעות.</footer></main></body></html>

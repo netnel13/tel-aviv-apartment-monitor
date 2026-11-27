@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "properties": {
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "verdict": { "type": "string", "enum": ["match", "stretch", "possible", "reject"] },
+          "reason": { "type": "string" },
+          "price_ils": { "type": ["integer", "null"] },
+          "rooms": { "type": ["number", "null"] },
+          "city": { "type": ["string", "null"] },
+          "location_detail": { "type": ["string", "null"] },
+          "entry_date": { "type": ["string", "null"] },
+          "arnona_monthly_ils": { "type": ["integer", "null"] },
+          "arnona_detail": { "type": ["string", "null"] },
+          "vaad_monthly_ils": { "type": ["integer", "null"] },
+          "vaad_detail": { "type": ["string", "null"] },
+          "deal_quality": { "type": "string", "enum": ["strong", "fair", "uncertain", "weak"] },
+          "fit_summary": { "type": "string" },
+          "neighborhood": { "type": "string" },
+          "broker": { "type": "string", "enum": ["no", "yes", "unknown"] },
+          "tags": { "type": "array", "items": { "type": "string", "enum": [
+            "balcony", "pets_allowed", "pets_not_allowed", "safe_room", "parking",
+            "elevator", "furnished", "garden", "roof_terrace", "storage",
+            "air_conditioning", "renovated", "immediate_entry", "accessible"
+          ] } }
+        },
+        "required": ["id", "verdict", "reason", "price_ils", "rooms", "city", "location_detail", "entry_date", "arnona_monthly_ils", "arnona_detail", "vaad_monthly_ils", "vaad_detail", "deal_quality", "fit_summary", "neighborhood", "broker", "tags"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["reviews"],
+  "additionalProperties": false
+}

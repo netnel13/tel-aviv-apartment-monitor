@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tel Aviv apartment review</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f7f5f0; color: #17231f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #173a35; color: #fff; padding: 42px max(24px, calc((100vw - 1100px) / 2)); }
+    .eyebrow { color: #a7d3c5; text-transform: uppercase; letter-spacing: .13em; font-size: .75rem; font-weight: 700; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: .4rem 0; line-height: 1.1; }
+    header p { max-width: 740px; color: #d3e5df; margin: .7rem 0 0; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 70px; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: -56px 0 28px; position: relative; }
+    .metric { background: #fff; padding: 20px; border-radius: 14px; box-shadow: 0 8px 25px #0b24161a; }
+    .metric strong { display: block; font-size: 1.9rem; }
+    .metric span { color: #54645f; font-size: .86rem; }
+    .notice { border: 1px solid #e8c789; background: #fff9e9; padding: 16px 18px; border-radius: 12px; margin-bottom: 25px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #dce5dc; margin: 28px 0 22px; }
+    .tabs a { display: inline-block; text-decoration: none; color: #3f5c4e; padding: 12px 16px; font: inherit; font-weight: 700; border-bottom: 3px solid transparent; }
+    .tabs a[aria-current="page"] { color: #155c43; border-bottom-color: #155c43; }
+    .tabs a:focus-visible { outline: 2px solid #155c43; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    section { margin: 34px 0; }
+    h2 { font-size: 1.35rem; margin: 0 0 5px; }
+    .section-note { color: #586962; margin: 0 0 17px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    article { background: #fff; border: 1px solid #dfebe4; border-radius: 16px; padding: 20px; box-shadow: 0 4px 14px #0b24160d; min-width: 0; }
+    article.possible { border-color: #ecddbd; }
+    article.stretch { border-color: #d6d1ee; }
+    article.original { grid-column: 1 / -1; }
+    .photo-gallery { position: relative; margin: -20px -20px 18px; border-radius: 16px 16px 0 0; overflow: hidden; background: #e8ece8; }
+    .photo-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .post-image { display: block; flex: 0 0 100%; width: 100%; height: 260px; object-fit: cover; scroll-snap-align: start; }
+    .photo-controls { position: absolute; inset: auto 10px 10px; display: none; align-items: center; justify-content: space-between; pointer-events: none; }
+    .interactive .photo-controls { display: flex; }
+    .photo-hint { padding: 8px 12px; font-size: .78rem; color: #43584b; text-align: center; }
+    .interactive .photo-hint { display: none; }
+    .photo-controls button, .photo-count { pointer-events: auto; border: 0; border-radius: 999px; background: #173a35dd; color: #fff; }
+    .photo-controls button { width: 36px; height: 36px; font: 700 1.5rem/1 sans-serif; cursor: pointer; }
+    .photo-count { padding: 7px 10px; font-size: .76rem; }
+    .tag { display: inline-block; border-radius: 100px; background: #e2f5eb; color: #0d5939; padding: 5px 10px; font-size: .75rem; font-weight: 700; }
+    .possible .tag { background: #fff1d2; color: #795006; }
+    .stretch .tag { background: #ece7fa; color: #524484; }
+    .price { font-size: 1.55rem; font-weight: 800; margin: 14px 0 2px; }
+    .location { display: grid; gap: 2px; margin: 9px 0 13px; color: #43584b; }
+    .location strong { color: #182c21; font-size: 1.04rem; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .facts span { background: #f0f4f1; padding: 6px 9px; border-radius: 7px; font-size: .84rem; }
+    .entry { display: flex; gap: 8px; align-items: baseline; margin: 10px 0; }
+    .entry span { color: #617168; font-size: .82rem; }
+    .fees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 14px 0; }
+    .fees div { background: #f5f7f3; padding: 10px; border-radius: 9px; min-width: 0; }
+    .fees span, .fees strong { display: block; overflow-wrap: anywhere; }
+    .fees span { color: #617168; font-size: .76rem; margin-bottom: 3px; }
+    .fees strong { font-size: .88rem; }
+    .assessment { border-left: 3px solid #709a7b; padding: 8px 12px; margin: 14px 0; background: #f8faf6; }
+    .assessment p { margin: 5px 0 0; line-height: 1.45; }
+    .duplicate-links { margin: 12px 0; background: #edf4ee; border-radius: 9px; padding: 10px; }
+    .duplicate-links div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+    .duplicate-links a { color: #155e44; }
+    .overview { background: #fff; border: 1px solid #dfe9df; border-radius: 15px; padding: 20px; }
+    .overview > div { padding: 13px 0; border-top: 1px solid #e7eee8; }
+    .overview > div:first-of-type { border: 0; }
+    .overview p { margin: 6px 0; line-height: 1.5; }
+    .tag.new-this-run { background: #dbeafe; color: #1e40af; margin-left: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0; }
+    .tags span { background: #eef2ee; color: #355141; border: 1px solid #d9e5db; padding: 5px 9px; border-radius: 99px; font-size: .78rem; font-weight: 600; }
+    .tags span.broker { background: #fff1dc; color: #724719; border-color: #e9d7b7; }
+    .reason { line-height: 1.45; }
+    .source-change { background: #fff7e6; border-radius: 8px; padding: 10px; font-size: .84rem; line-height: 1.45; }
+    a.action { display: inline-block; margin: 8px 0 0; padding: 10px 14px; border-radius: 8px; background: #175e46; color: white; text-decoration: none; font-weight: 700; }
+    a.favorite-button { display: inline-block; border: 1px solid #b99739; background: #fff8dd; color: #6d5011; padding: 9px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    a.favorite-button:hover { background: #ffefb4; }
+    a.action:hover { background: #0e4935; }
+    details { margin-top: 15px; border-top: 1px solid #e6eee8; padding-top: 12px; }
+    summary { cursor: pointer; color: #415c50; font-weight: 600; }
+    .post-text { white-space: pre-wrap; overflow-wrap: anywhere; direction: auto; font-size: .91rem; line-height: 1.5; color: #31443b; }
+    .original .post-text { max-height: 420px; overflow: auto; background: #f8faf7; border-radius: 8px; padding: 14px; }
+    .empty { background: #fff; border: 1px dashed #c8d4cb; border-radius: 12px; padding: 24px; color: #53645a; }
+    footer { color: #617068; font-size: .85rem; border-top: 1px solid #dce5dc; padding-top: 18px; margin-top: 36px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Local Facebook group monitor</div>
+    <h1>Tel Aviv apartment review</h1>
+    <p>${scope_note} Updated ${generated_at}. Open each post to verify details and availability.</p>
+  </header>
+  <main>
+    <div class="summary">
+      <div class="metric"><strong>${scanned_count}</strong><span>Saved source posts</span></div>
+      <div class="metric"><strong>${unique_count}</strong><span>Likely distinct listings</span></div>
+      <div class="metric"><strong>${reviewed_count}</strong><span>Reviewed by Codex</span></div>
+      <div class="metric"><strong>${match_count}</strong><span>Within budget</span></div>
+      <div class="metric"><strong>${stretch_count}</strong><span>Stretch picks</span></div>
+      <div class="metric"><strong>${possible_count}</strong><span>Worth checking</span></div>
+    </div>
+    ${notice}
+    <section class="overview"><h2>AI overview</h2><p class="section-note">Selected assessments from the posts. Value judgments use only details in the listings, not market comparisons.</p>${overview}</section>
+    <p class="section-note">Codex marked ${brokered_count} posts as brokered, ${no_broker_count} as no-broker, and ${unknown_broker_count} as unclear.</p>
+    <nav class="tabs" aria-label="Report sections">
+      <a href="#favorites" data-tab="favorites" data-count="${favorite_count}">★ Favorites (${favorite_count})</a>
+      <a href="#matches" data-tab="matches" data-count="${match_count}">Matches (${match_count})</a>
+      <a href="#stretch" data-tab="stretch" data-count="${stretch_count}">Stretch picks (${stretch_count})</a>
+      <a href="#possible" data-tab="possible" data-count="${possible_count}">Worth checking (${possible_count})</a>
+      <a href="#originals" data-tab="originals" data-count="${scanned_count}">Original posts (${scanned_count})</a>
+    </nav>
+    <section id="favorites" class="panel"><h2>★ Favorites</h2><p class="section-note">Saved apartments stay here beyond the weekly window. Changes are checked daily during scans. Telegram confirms favorite changes; reopen or manually refresh this report to see them.</p><div class="grid">${favorite_cards}</div></section>
+    <section id="matches" class="panel">
+      <h2>Matching listings</h2>
+      <p class="section-note">Apartments in your target area at or below ₪7,500. Broker status is shown as a tag.</p>
+      <div class="grid">${match_cards}</div>
+    </section>
+    <section id="stretch" class="panel">
+      <h2>Stretch picks</h2>
+      <p class="section-note">₪7,501–₪8,000 listings Codex judged worth the extra cost based on stated details.</p>
+      <div class="grid">${stretch_cards}</div>
+    </section>
+    <section id="possible" class="panel">
+      <h2>Worth checking</h2>
+      <p class="section-note">Plausible rentals with a missing or unclear detail.</p>
+      <div class="grid">${possible_cards}</div>
+    </section>
+    <section id="originals" class="panel">
+      <h2>Original posts</h2>
+      <p class="section-note">Every captured source post in this report, including excluded or pending posts. Likely reposts are grouped; every original link remains available and opens in a new browser tab.</p>
+      <div class="grid">${original_cards}</div>
+    </section>
+    <footer>${reject_count} posts were excluded. Amenities and locations come from post text and may be wrong; verify the original listing before acting. <span id="delivery-note">${delivery_note}</span></footer>
+  </main>
+  <script>
+    const buttons = [...document.querySelectorAll('[data-tab]')];
+    const panels = [...document.querySelectorAll('.panel')];
+    function selectTab(id) {
+      for (const button of buttons) button.setAttribute('aria-current', button.dataset.tab === id ? 'page' : 'false');
+      for (const panel of panels) panel.hidden = panel.id !== id;
+      window.location.hash = id;
+    }
+    document.documentElement.classList.add('interactive');
+    for (const button of buttons) button.addEventListener('click', event => {
+      event.preventDefault();
+      selectTab(button.dataset.tab);
+    });
+    for (const gallery of document.querySelectorAll('[data-gallery]')) {
+      const track = gallery.querySelector('.photo-track');
+      const count = gallery.querySelector('.photo-count');
+      const update = () => {
+        const total = track.querySelectorAll('img').length;
+        if (!total) { gallery.remove(); return; }
+        if (count) count.textContent = Math.min(total, Math.round(track.scrollLeft / (track.clientWidth || 1)) + 1) + ' / ' + total;
+        const controls = gallery.querySelector('.photo-controls');
+        if (controls) controls.hidden = total < 2;
+      };
+      for (const image of track.querySelectorAll('img')) image.addEventListener('error', () => { image.remove(); update(); });
+      for (const button of gallery.querySelectorAll('[data-photo-step]')) button.addEventListener('click', () =>
+        track.scrollBy({left: Number(button.dataset.photoStep) * track.clientWidth, behavior: 'smooth'}));
+      track.addEventListener('scroll', update, {passive: true});
+      update();
+    }
+    const requestedTab = window.location.hash.slice(1);
+    const firstAvailable = buttons.find(button => Number(button.dataset.count) > 0)?.dataset.tab || 'originals';
+    selectTab(panels.some(panel => panel.id === requestedTab) ? requestedTab : firstAvailable);
+    window.addEventListener('hashchange', () => {
+      const id = window.location.hash.slice(1);
+      if (panels.some(panel => panel.id === id)) selectTab(id);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "type":"object",
+  "properties":{"reviews":{"type":"array","items":{
+    "type":"object","properties":{
+      "id":{"type":"integer"},"area":{"type":"string"},"evidence":{"type":"string"}
+    },"required":["id","area","evidence"],"additionalProperties":false
+  }}},"required":["reviews"],"additionalProperties":false
+}

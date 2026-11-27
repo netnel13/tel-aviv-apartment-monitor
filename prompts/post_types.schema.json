@@ -1,0 +1,10 @@
+{
+  "type":"object",
+  "properties":{"reviews":{"type":"array","items":{
+    "type":"object","properties":{
+      "id":{"type":"integer"},
+      "post_type":{"type":"string","enum":["housing_offer","non_listing","unknown"]}
+    },"required":["id","post_type"],"additionalProperties":false
+  }}},
+  "required":["reviews"],"additionalProperties":false
+}

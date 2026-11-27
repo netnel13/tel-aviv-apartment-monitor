@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('loading-tabs'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+  <title>דירות בתל אביב · הדוח שלי</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1c2930; background: #f3f5f6; line-height: 1.5; font-size: 16px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: #155744; text-underline-offset: 3px; }
+    button, a, summary { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #267bca; outline-offset: 3px; }
+    .loading-tabs .panel { display:none; }
+    [hidden] { display: none !important; }
+    header { padding: 32px max(24px, calc((100vw - 1240px) / 2)); background: #173b36; color: #fff; }
+    .eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #bfddd3; font-weight: 700; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.025em; }
+    header p { max-width: 75ch; margin: 0; color: #d8e8e2; font-size: .9rem; }
+    main { max-width: 1288px; margin: auto; padding: 24px 24px 64px; }
+    .site-nav { display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px; }
+    .site-nav a { padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:650;border:1px solid #cbdad5; }
+    .site-nav a[aria-current="page"] { background:#173b36;color:white;border-color:#173b36; }
+    .summary { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: #dce4e4; border: 1px solid #dce4e4; border-radius: 12px; overflow: hidden; }
+    .metric { background: #fff; padding: 14px 18px; }
+    .metric strong { display: block; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+    .metric span { font-size: .77rem; color: #53636a; }
+    .notice { border: 1px solid #d4ad58; background: #fffae9; padding: 14px 18px; border-radius: 10px; margin: 20px 0; }
+    .overview { background: #fff; border: 1px solid #dce4e4; border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+    .overview > summary { font-weight: 700; color: #274e43; }
+    .overview > summary { min-height: 32px; }
+    .overview .overview-intro { font-size: .85rem; color: #53666a; margin: 10px 0 18px; }
+    .highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .highlight { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dce5e2; border-radius: 10px; background: #fafcfb; }
+    .highlight-photo { position: relative; background: #e5ece8; }
+    .highlight-photo .post-image { height: 150px; }
+    .highlight-no-photo { display: grid; place-items: center; min-height: 150px; color: #5a6d62; font-size: .85rem; }
+    .highlight-rank { position: absolute; top: 10px; left: 10px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: #fff; color: #24473a; font-size: .76rem; font-weight: 750; }
+    .highlight-body { padding: 16px; display: flex; flex: 1; flex-direction: column; }
+    .highlight-quality { color: #286047; font-size: .73rem; font-weight: 750; letter-spacing: .025em; }
+    .highlight h3 { min-height: 3em; margin: 6px 0 4px; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .highlight .highlight-area { color: #52666a; font-size: .77rem; margin: 0 0 14px; }
+    .highlight-price { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+    .highlight-price strong { font-size: 1.35rem; letter-spacing: -.025em; }
+    .highlight-price > span { color: #4b6258; font-size: .84rem; }
+    .highlight .highlight-entry { font-size: .83rem; color: #314e43; margin: 8px 0 14px; }
+    .highlight-entry > span { color: #5a6c65; margin-right: 5px; }
+    .highlight-note { margin: 0 0 16px; padding-top: 12px; border-top: 1px solid #e0e9e4; }
+    .highlight-note summary { list-style: none; }
+    .highlight-note summary::-webkit-details-marker { display: none; }
+    .highlight-preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: #465e52; font-size: .85rem; line-height: 1.65; }
+    .highlight-expand { display: block; margin-top: 6px; color: #2c5b46; font-size: .76rem; text-decoration: underline; }
+    .highlight-note[open] .highlight-preview { display: none; }
+    .highlight-note[open] .highlight-expand { display: none; }
+    .highlight-note[open] summary::after { content: 'הסתרת ההערכה ↑'; font-size: .76rem; color: #2c5b46; }
+    .highlight-note p { margin: 8px 0 0; font-size: .85rem; line-height: 1.7; color: #364e42; }
+    .highlight .actions { margin-top: auto; }
+    @media (max-width: 1000px) { .highlight-grid { grid-template-columns: 1fr; } .highlight { display: grid; grid-template-columns: 160px minmax(0, 1fr); } .highlight-photo .post-image { height: 100%; min-height: 220px; object-fit: cover; } .highlight-photo { height: 100%; } }
+    @media (max-width: 520px) { .overview { padding: 14px; } .highlight { display: flex; } .highlight-photo .post-image { height: 150px; min-height: 0; } }
+    .tabs { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; overflow-x: auto; background: #f3f5f6f5; border-bottom: 1px solid #d2dedd; padding: 10px 0; margin: 22px 0; backdrop-filter: blur(10px); }
+    .tabs a { flex: 0 0 auto; min-height: 44px; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: .88rem; font-weight: 650; color: #3d5551; }
+    .tabs a[aria-current="page"] { background: #173b36; color: #fff; }
+    .found-at { margin:12px 0 3px;color:#344f49;font-size:.8rem;font-weight:650; }
+    .source-date { margin:0 0 10px;color:#53666a;font-size:.75rem; }
+    .report-order { color:#53666a;font-size:.8rem;margin:0 0 12px; }
+    .tag-filters { margin:0 0 24px;padding:16px 18px;background:white;border:1px solid #d7e1e2;border-radius:10px; }
+    .filter-heading { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+    .filter-heading h2 { font-size:1rem;margin:0; }
+    .filter-help,.filter-result { color:#52626a;font-size:.8rem;line-height:1.5;margin:8px 0; }
+    .filter-options { display:flex;flex-wrap:wrap;gap:8px;margin:12px 0; }
+    .filter-chip,.filter-clear { font:inherit;font-size:.8rem;cursor:pointer;border:1px solid #bdcdc8;border-radius:20px;padding:8px 12px;min-height:40px;background:#fff;color:#254d42; }
+    .filter-chip[aria-pressed="true"] { background:#173b36;color:#fff;border-color:#173b36; }
+    .filter-chip:disabled { opacity:.45;cursor:default; }
+    .filter-chip { display:inline-flex;align-items:center;gap:8px; }
+    .filter-count { direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums; }
+    .filter-chip .filter-count { font-size:.75rem;opacity:.8; }
+    .filter-clear { border-radius:7px;white-space:nowrap; }
+    .area-filters,.source-filters { margin:-12px 0 24px;padding:16px 18px;background:#fff;border:1px solid #d7e1e2;border-radius:10px; }
+    .area-select { border:1px solid #bdcdc8;border-radius:8px;max-width:600px;margin-top:10px; }
+    .area-select > summary { padding:10px 12px;cursor:pointer;font-size:.88rem;font-weight:600; }
+    .area-options { display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px;padding:4px 8px 10px;max-height:280px;overflow:auto; }
+    .area-option { display:flex;align-items:center;gap:9px;padding:9px 6px;min-height:42px;font-size:.84rem;cursor:pointer; }
+    .area-option input { width:18px;height:18px;accent-color:#173b36;flex-shrink:0; }
+    .area-option bdi { min-width:0;overflow-wrap:anywhere; }
+    .area-option .filter-count { margin-inline-start:auto;color:#53666a;flex-shrink:0; }
+    .area-option:has(input:disabled) { color:#879590;cursor:default; }
+    .area-option:has(input:checked) { background:#edf5f0;border-radius:6px; }
+    .area-option:focus-within { outline:2px solid #267bca;border-radius:6px; }
+    .filter-empty { border:1px dashed #b9cbca;border-radius:10px;padding:22px;color:#52626a;margin-top:16px; }
+    section.panel { margin: 24px 0; scroll-margin-top: 90px; }
+    h2 { font-size: 1.25rem; margin: 0 0 6px; letter-spacing: -.015em; }
+    .section-note { color: #52626a; font-size: .88rem; margin: 0 0 20px; max-width: 85ch; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .grid.virtual-grid { display: block; }
+    .virtual-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; padding-bottom: 22px; }
+    .original-view-controls { display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-block:12px 20px; }
+    .original-range { color:#53666a;font-size:.8rem; }
+    @media (max-width: 860px) { .virtual-row { grid-template-columns: 1fr; } }
+    @media print { .original-view-controls,.virtual-spacer { display:none; } .virtual-row { display:block; } }
+    .listing { min-width: 0; border: 1px solid #d7e1e2; border-radius: 14px; background: #fff; overflow: hidden; box-shadow: 0 3px 9px #182d2a05; }
+    .card-body { padding: 20px 24px 18px; }
+    .photo-gallery { position: relative; background: #e5ebe9; }
+    .photo-track, .photo-controls { direction:ltr; }
+    .photo-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .post-image { display: block; width: 100%; flex: 0 0 100%; height: 224px; object-fit: cover; scroll-snap-align: start; }
+    .photo-controls { display: none; position: absolute; left: 12px; right: 12px; bottom: 12px; justify-content: space-between; align-items: center; pointer-events: none; }
+    .interactive .photo-controls { display: flex; }
+    .photo-controls button, .photo-count { background: #12382ff0; color: #fff; border: 1px solid #ffffff40; border-radius: 100px; pointer-events: auto; }
+    .photo-controls button { width: 44px; height: 44px; cursor: pointer; font: 700 1.6rem/1 sans-serif; }
+    .photo-count { font-size: .78rem; padding: 5px 10px; font-variant-numeric: tabular-nums; }
+    .photo-hint { font-size: .8rem; padding: 6px 12px; text-align: center; color: #3c5550; }
+    .interactive .photo-hint { display: none; }
+    .card-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tag { display: inline-block; border-radius: 6px; padding: 4px 8px; font-size: .72rem; font-weight: 700; color: #205741; background: #e5f3eb; }
+    .stretch .card-badges .tag { background: #efebfa; color: #53417d; }
+    .possible .card-badges .tag { background: #fff2d5; color: #6b4c13; }
+    .card-badges .tag.over-target { background: #fff2d5; color: #6b4c13; }
+    .reject .card-badges .tag { background: #f5e9e8; color: #7d342e; }
+    .card-badges .tag.new-this-run { background: #e7efff; color: #2856a6; }
+    .price-line { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+    .price { font-size: 1.9rem; font-weight: 760; line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .price-line > span { color: #526168; font-size: .94rem; }
+    .street { font-size: 1.1rem; line-height: 1.45; margin: 12px 0 2px; overflow-wrap: anywhere; }
+    .area { margin: 0; color: #56656a; font-size: .88rem; }
+    .amenities { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+    .amenity { font-size: .76rem; color: #455f56; background: #f1f5f2; padding: 4px 8px; border-radius: 5px; }
+    .amenity.broker { color: #765014; background: #fff2db; }
+    .key-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid #e5eaea; border-bottom: 1px solid #e5eaea; padding: 13px 0; margin: 16px 0 0; }
+    .key-facts dt { color: #54666a; font-size: .75rem; margin-bottom: 4px; }
+    .key-facts dd { margin: 0; font-size: .88rem; font-weight: 650; overflow-wrap: anywhere; }
+    .key-facts small { color: #526168; font-size: .72rem; font-weight: 400; margin-left: 3px; }
+    .unknown { color: #637176; font-weight: 400; }
+    details > summary { cursor: pointer; }
+    .fee-details, .more-amenities { font-size: .8rem; margin: 8px 0; color: #4b625a; }
+    .fee-details p { color: #34474a; margin: 10px 0; line-height: 1.6; }
+    .assessment { margin: 16px 0; background: #f4f7f5; border-radius: 8px; padding: 12px 14px; }
+    .assessment > summary { list-style: none; display: block; }
+    .assessment > summary::-webkit-details-marker { display: none; }
+    .assessment-label { display: block; color: #305a46; font-size: .8rem; font-weight: 750; margin-bottom: 4px; }
+    .assessment-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .88rem; line-height: 1.6; color: #41554b; }
+    .expand-label { display: block; margin-top: 5px; color: #315b49; font-size: .75rem; text-decoration: underline; }
+    .assessment[open] .assessment-preview, .assessment[open] .expand-label { display: none; }
+    .assessment-full p { font-size: .9rem; margin: 8px 0; line-height: 1.65; max-width: 70ch; }
+    .assessment-full .reason { color: #4c6064; border-top: 1px solid #dae4dd; padding-top: 8px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+    .actions a { display: inline-flex; gap: 4px; justify-content: center; align-items: center; min-height: 44px; border-radius: 7px; padding: 9px 12px; text-decoration: none; font-size: .84rem; font-weight: 650; }
+    .action { color: #fff; background: #185442; border: 1px solid #185442; }
+    .action:hover { background: #103e30; }
+    .contact { color: #254d42; border: 1px solid #bdcdc8; background: #fff; }
+    .save { color: #644e16; background: #fff9e8; border: 1px solid #dfcf9d; }
+    .save.saved { background: #fff0ba; }
+    button.local-favorite-toggle { min-height:44px;padding:9px 12px;border-radius:7px;font:inherit;font-size:.84rem;cursor:pointer; }
+    .actions .interest-toggle { min-height:44px;padding:9px 12px;border:1px solid #c8d0d3;border-radius:7px;background:#f5f6f7;color:#46555b;font:inherit;font-size:.84rem;cursor:pointer; }
+    .card-badges .tag.not-interested { background:#e9edef;color:#46555b; }
+    .interest-help,.interest-status { color:#53666a;font-size:.8rem; }
+    .interest-status:empty { display:none; }
+    .favorite-status { color: #5b6a62; font-size: .75rem; margin: 8px 0; }
+    .secondary { border-top: 1px solid #e5eaea; margin-top: 16px; padding-top: 4px; }
+    .secondary > details { margin-top: 10px; font-size: .8rem; color: #466059; }
+    .sources ul { padding-inline-start: 20px; }
+    .sources li { padding: 5px 0; }
+    .post-text { white-space: pre-wrap; overflow-wrap: anywhere; color: #34464a; font-size: .92rem; line-height: 1.7; max-height: 480px; overflow-y: auto; background: #f7f9f9; border-radius: 6px; padding: 12px; }
+    .last-seen,.availability { color:#52626a;font-size:.78rem;margin:5px 0; }
+    .availability.unavailable { color:#9b3030;font-weight:700; }
+    .review-checks { border:1px solid #e2cb8d;background:#fff9e9;padding:12px;border-radius:8px;font-size:.82rem;margin:14px 0; }
+    .review-checks ul { padding-inline-start:20px; }
+    .review-checks bdi { overflow-wrap:anywhere; }
+    .duplicate-tools { margin:10px 0;font-size:.8rem; }
+    .duplicate-tools p { color:#53666a; }
+    .duplicate-tools button { margin-inline-end:12px; }
+    .duplicate-dialog { max-width:620px;width:calc(100% - 40px);border:1px solid #b9cbca;border-radius:14px;padding:22px;color:#20322f; }
+    .duplicate-dialog::backdrop { background:#122f2a99; }
+    .duplicate-dialog input { box-sizing:border-box;width:100%;font:inherit;padding:12px;border:1px solid #b9cbca;border-radius:7px; }
+    .duplicate-results { display:grid;gap:8px;margin:12px 0;max-height:300px;overflow:auto; }
+    .duplicate-results button { text-align:start;white-space:normal; }
+    .source-change { background: #fff6e3; color: #70511b; padding: 10px 12px; border-radius: 7px; font-size: .8rem; }
+    .empty { padding: 26px; border: 1px dashed #b9cbca; border-radius: 12px; color: #506762; grid-column: 1 / -1; }
+    footer { color: #536668; font-size: .78rem; border-top: 1px solid #d6e1df; padding-top: 22px; margin-top: 35px; line-height: 1.7; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } main { max-width: 680px; } .summary { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 480px) { header { padding: 25px 16px; } main { padding: 18px 12px 45px; } .metric { padding: 11px; } .metric strong { font-size: 1.25rem; } .metric span { font-size: .72rem; } .card-body { padding: 18px; } .post-image { height: 200px; } .key-facts { gap: 8px; } .price { font-size: 1.75rem; } .tabs a { padding: 10px; font-size: .82rem; } }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    @media print { .tabs { position: static; } .grid { display: block; } .listing { break-inside: avoid; margin-bottom: 20px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">מעקב מודעות דירות</div>
+    <h1>הדירות שלך בתל אביב</h1>
+    <p>${scope_note} עודכן ב־${generated_at}. יש לפתוח את המקור כדי לוודא פרטים וזמינות.</p>
+  </header>
+  <main>
+    <nav class="site-nav" aria-label="ניווט ראשי"><a href="${listings_href}" aria-current="page">מודעות</a><a href="health.html">מצב המערכת והקבוצות</a></nav>
+    <div class="summary">
+      <div class="metric"><strong>${scanned_count}</strong><span>פרסומים שנשמרו</span></div>
+      <div class="metric"><strong>${unique_count}</strong><span>דירות לאחר איחוד כפילויות</span></div>
+      <div class="metric"><strong>${reviewed_count}</strong><span>נבדקו בעזרת AI</span></div>
+      <div class="metric"><strong data-count-for="matches">${match_count}</strong><span>בתקציב</span></div>
+      <div class="metric"><strong data-count-for="stretch">${stretch_count}</strong><span>חריגה מוצדקת</span></div>
+      <div class="metric"><strong data-count-for="possible">${possible_count}</strong><span>כדאי לבדוק</span></div>
+    </div>
+    ${notice}
+    <details class="overview"><summary>סקירת AI · דירות בולטות</summary><p class="overview-intro">השוואת המחיר, מועד הכניסה וההתאמה לחיפוש.</p>${overview}<p class="overview-intro">ההערכות מבוססות על הפרטים שפורסמו במודעות.</p></details>
+    <nav class="tabs" aria-label="מדורי הדוח">
+      <a href="#favorites" data-tab="favorites" data-count="${favorite_count}">★ מועדפים (${favorite_count})</a>
+      <a href="#matches" data-tab="matches" data-count="${match_count}">התאמות (${match_count})</a>
+      <a href="#stretch" data-tab="stretch" data-count="${stretch_count}">חריגה מוצדקת (${stretch_count})</a>
+      <a href="#possible" data-tab="possible" data-count="${possible_count}">כדאי לבדוק (${possible_count})</a>
+      <a href="#originals" data-tab="originals" data-count="${scanned_count}">כל הפרסומים (${scanned_count})</a>
+    </nav>
+    <p class="report-order">המודעות החדשות בראש · התאריכים לפי שעון ישראל. תאריך המקור קובע כשידוע; מועד האיתור הוא האיתור הראשון.</p>
+    <p class="interest-help">סימון ״לא מעוניין״ בטלגרם נשמר במערכת ומופיע בדוח לאחר רענון. הסימון המקומי בדוח נשמר בדפדפן הזה בלבד. דירות מסומנות מוצגות רק בכל הפרסומים.</p>
+    <p class="interest-status" role="status" aria-live="polite"></p>
+    <section class="tag-filters" aria-label="סינון מודעות לפי תגיות" hidden>
+      <div class="filter-heading"><h2>סינון לפי תגיות</h2><button type="button" class="filter-clear" hidden>ניקוי הסינון</button></div>
+      <p class="filter-help">אפשר לבחור כמה תגיות. כל התגיות שנבחרו נדרשות. נכללים רק מאפיינים שצוינו במפורש.</p>
+      <div class="filter-options" role="group" aria-label="תגיות המודעות"></div>
+      <p class="filter-result" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <section class="source-filters" aria-label="סינון מודעות לפי מקור" hidden>
+      <div class="filter-heading"><h2>סינון לפי מקור</h2><button type="button" class="filter-clear clear-sources" hidden>ניקוי המקורות</button></div>
+      <p class="filter-help">אפשר לבחור כמה מקורות. יוצגו מודעות מאחד המקורות שנבחרו, ובהתאם לתגיות ולאזורים. ללא בחירה יוצגו כל המקורות.</p>
+      <details class="area-select"><summary>כל המקורות</summary><div class="source-options area-options" role="group" aria-label="מקורות"></div></details>
+    </section>
+    <section class="area-filters" aria-label="סינון מודעות לפי אזור" hidden>
+      <div class="filter-heading"><h2>סינון לפי אזור</h2><button type="button" class="filter-clear clear-areas" hidden>ניקוי האזורים</button></div>
+      <p class="filter-help">אפשר לבחור כמה אזורים. התוצאות צריכות להתאים גם לתגיות שנבחרו. ללא בחירה יוצגו כל האזורים.</p>
+      <details class="area-select"><summary>כל האזורים</summary><div class="area-options" role="group" aria-label="אזורים"></div></details>
+    </section>
+    <section id="favorites" class="panel"><h2>★ מועדפים</h2><p class="section-note">המועדפים נשמרים גם מעבר לשבוע האחרון. שינויים נבדקים במהלך הסריקות. טלגרם מאשר את השמירה; יש לרענן את הדוח כדי לראות עדכונים.</p><div class="grid">${favorite_cards}</div></section>
+    <section id="matches" class="panel">
+      <h2>דירות מתאימות</h2>
+      <p class="section-note">דירות באזורי החיפוש עד ₪7,500. תיווך מסומן בתגית.</p>
+      <div class="grid">${match_cards}</div>
+    </section>
+    <section id="stretch" class="panel">
+      <h2>חריגה מוצדקת</h2>
+      <p class="section-note">דירות ב־₪7,501–₪8,000 שנמצאו ראויות לבדיקה למרות החריגה, על סמך הפרטים שפורסמו.</p>
+      <div class="grid">${stretch_cards}</div>
+    </section>
+    <section id="possible" class="panel">
+      <h2>כדאי לבדוק</h2>
+      <p class="section-note">מודעות שעשויות להתאים אך חסר בהן פרט או נדרש בירור.</p>
+      <div class="grid">${possible_cards}</div>
+    </section>
+    <section id="originals" class="panel">
+      <h2>כל הפרסומים</h2>
+      <p class="section-note">כל הפרסומים שנשמרו, כולל מודעות שנפסלו ומודעות הממתינות לבדיקה. פרסומים חוזרים מאוחדים; אפשר לפתוח את הכרטיס כדי לקרוא את המקור.</p>
+      <div class="original-view-controls"><button type="button" class="filter-clear original-show-all" aria-pressed="false" hidden>הצגת הכול לחיפוש בדף</button><span class="original-range"></span></div>
+      <noscript><p>לתצוגת כל הפרסומים בדוח הזה יש להפעיל JavaScript. קובץ הדוח המיועד לטלגרם כולל תצוגה מלאה ללא JavaScript.</p></noscript>
+      <div class="grid"><template id="original-listings">${original_cards}</template></div>
+    </section>
+    <footer>תיווך: ${brokered_count} עם תיווך · ${no_broker_count} ללא תיווך · ${unknown_broker_count} לא צוין. ${reject_count} פרסומים נפסלו. המאפיינים והמיקומים מבוססים על הטקסט שפורסם; יש לוודא אותם מול המקור. <span id="delivery-note">${delivery_note}</span></footer>
+  </main>
+  <script>
+  (() => {
+    if (location.hash === '#health') { location.replace('health.html'); return; }
+    const buttons = [...document.querySelectorAll('[data-tab]')];
+    const panels = [...document.querySelectorAll('.panel')];
+    const stateKey = 'apartment-report:' + location.pathname;
+    let savedState = {};
+    try { savedState = JSON.parse(sessionStorage.getItem(stateKey) || '{}'); } catch (_) {}
+    const initialOriginalPosition = savedState.original;
+    const uiLabels = ${ui_labels_json};
+    const displayLabel = value => value.startsWith('Telegram · ') ? 'טלגרם · ' + value.slice(11) : (uiLabels[value] || value);
+    ${virtual_list_js}
+    const originalsTemplate = document.querySelector('#original-listings');
+    const originalCards = [...originalsTemplate.content.querySelectorAll('.listing')];
+    if (!originalCards.length) originalsTemplate.replaceWith(originalsTemplate.content); else originalsTemplate.remove();
+    const panelCards = new Map(panels.map(panel => [panel, panel.id === 'originals' ? originalCards : [...panel.querySelectorAll('.listing')]]));
+    const listings = [...panelCards.values()].flat();
+    const originalWindow = new ListingWindow(document.querySelector('#originals'), originalCards, initializeCard);
+    const listingTags = new Map(listings.map(card => [card, new Set(JSON.parse(card.dataset.filterTags || '[]'))]));
+    ${report_interest_js}
+    const availableTags = [...new Set([...listingTags.values()].flatMap(tags => [...tags]).concat(interestTag))].sort((a,b) => displayLabel(a).localeCompare(displayLabel(b), 'he'));
+    const selectedTags = new Set((Array.isArray(savedState.tags) ? savedState.tags : []).filter(tag => availableTags.includes(tag)));
+    const listingSources = new Map(listings.map(card => [card, new Set(JSON.parse(card.dataset.filterSources || '[]'))]));
+    const availableSources = [...new Set([...listingSources.values()].flatMap(sources => [...sources]))].sort((a,b) => displayLabel(a).localeCompare(displayLabel(b), 'he'));
+    const savedSources = [...(Array.isArray(savedState.sources) ? savedState.sources : []), ...(Array.isArray(savedState.tags) ? savedState.tags : [])];
+    const selectedSources = new Set(savedSources.filter(source => availableSources.includes(source)));
+    const sourceBar = document.querySelector('.source-filters');
+    const sourceOptions = sourceBar.querySelector('.source-options');
+    const sourceSummary = sourceBar.querySelector('summary');
+    const clearSources = sourceBar.querySelector('.clear-sources');
+    const sourceCheckboxes = new Map();
+    for (const source of availableSources) {
+      const label = document.createElement('label'); label.className = 'area-option';
+      const input = document.createElement('input'); input.type = 'checkbox'; input.value = source; input.dataset.filterSource = source;
+      const text = document.createElement('bdi'); text.textContent = displayLabel(source);
+      const count = document.createElement('span'); count.className = 'filter-count';
+      label.append(input, text, count); sourceOptions.append(label); sourceCheckboxes.set(source, input);
+      input.addEventListener('change', () => {
+        if (input.checked) selectedSources.add(source); else selectedSources.delete(source);
+        applyFilters(); rememberState();
+      });
+    }
+    sourceBar.hidden = !availableSources.length;
+    clearSources.addEventListener('click', () => { selectedSources.clear(); applyFilters(); rememberState(); });
+    const matchesSource = card => !selectedSources.size || [...selectedSources].some(source => listingSources.get(card).has(source));
+    const listingAreas = new Map(listings.map(card => [card, card.dataset.filterArea || 'Area not stated']));
+    const availableAreas = [...new Set(listingAreas.values())].sort((a,b) => displayLabel(a).localeCompare(displayLabel(b), 'he'));
+    const selectedAreas = new Set((Array.isArray(savedState.areas) ? savedState.areas : []).filter(area => availableAreas.includes(area)));
+    const areaBar = document.querySelector('.area-filters');
+    const areaOptions = areaBar.querySelector('.area-options');
+    const areaSummary = areaBar.querySelector('summary');
+    const clearAreas = areaBar.querySelector('.clear-areas');
+    const areaCheckboxes = new Map();
+    for (const area of availableAreas) {
+      const label = document.createElement('label'); label.className = 'area-option';
+      const input = document.createElement('input'); input.type = 'checkbox'; input.value = area; input.dataset.filterArea = area;
+      const text = document.createElement('bdi'); text.textContent = displayLabel(area);
+      const count = document.createElement('span'); count.className = 'filter-count';
+      label.append(input, text, count); areaOptions.append(label); areaCheckboxes.set(area, input);
+      input.addEventListener('change', () => {
+        if (input.checked) selectedAreas.add(area); else selectedAreas.delete(area);
+        applyFilters(); rememberState();
+      });
+    }
+    areaBar.hidden = !availableAreas.length;
+    clearAreas.addEventListener('click', () => { selectedAreas.clear(); applyFilters(); rememberState(); });
+    const matchesArea = card => !selectedAreas.size || selectedAreas.has(listingAreas.get(card));
+    const filterBar = document.querySelector('.tag-filters');
+    const filterOptions = filterBar.querySelector('.filter-options');
+    const clearFilters = filterBar.querySelector('.filter-clear');
+    const filterResult = filterBar.querySelector('.filter-result');
+    const tagButtons = new Map();
+    for (const tag of availableTags) {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'filter-chip'; button.dataset.filterTag = tag;
+      const label = document.createElement('bdi'); label.textContent = displayLabel(tag);
+      const count = document.createElement('span'); count.className = 'filter-count';
+      button.append(label, count); tagButtons.set(tag, button); filterOptions.append(button);
+      button.addEventListener('click', () => {
+        if (selectedTags.has(tag)) selectedTags.delete(tag); else selectedTags.add(tag);
+        applyFilters(); rememberState();
+      });
+    }
+    filterBar.hidden = !availableTags.length;
+    for (const panel of panels) {
+      const empty = document.createElement('p'); empty.className = 'filter-empty'; empty.hidden = true;
+      empty.textContent = 'אין במדור הזה מודעות המתאימות לתגיות, למקורות ולאזורים שנבחרו. אפשר לשנות את הבחירה או לנקות את הסינון.';
+      panel.append(empty);
+    }
+    function applyFilters(id = panels.find(panel => !panel.hidden)?.id) {
+      const panel = panels.find(panel => panel.id === id);
+      if (!panel) return;
+      const allCards = panelCards.get(panel);
+      areaBar.querySelector('.filter-help').textContent = 'אפשר לבחור כמה אזורים. ללא בחירה יוצגו כל האזורים. הסינון מתבסס על מיקום שצוין במקור; אין הסקת שכונה מכתובת רחוב בלבד.' +
+        (panel.id === 'originals' ? ' בכל הפרסומים נכללות גם הצעות דיור שנפסלו לפי ההעדפות. פרסומים שזוהו כחיפושים או כפרסומים שאינם הצעות דיור מוסתרים.' : '');
+      const cards = panel.id === 'originals' ? allCards : allCards.filter(card => !isNotInterested(card));
+      if (panel.id !== 'originals') for (const card of allCards) if (isNotInterested(card)) card.hidden = true;
+      let shown = 0;
+      const visible = [];
+      for (const card of cards) {
+        const matches = matchesSource(card) && matchesArea(card) && [...selectedTags].every(tag => listingTags.get(card).has(tag));
+        if (panel.id !== 'originals') card.hidden = !matches;
+        if (matches) { shown++; visible.push(card); }
+      }
+      if (panel.id === 'originals') originalWindow.setItems(visible);
+      for (const [tag, button] of tagButtons) {
+        const count = cards.filter(card => matchesSource(card) && matchesArea(card) && listingTags.get(card).has(tag) &&
+          [...selectedTags].every(selected => selected === tag || listingTags.get(card).has(selected))).length;
+        const selected = selectedTags.has(tag);
+        button.setAttribute('aria-pressed', String(selected));
+        button.disabled = !selected && count === 0;
+        button.querySelector('.filter-count').textContent = '(' + count + ')';
+        button.setAttribute('aria-label', displayLabel(tag) + ': ' + count + ' מודעות');
+      }
+      for (const [area, checkbox] of areaCheckboxes) {
+        const count = cards.filter(card => matchesSource(card) && listingAreas.get(card) === area &&
+          [...selectedTags].every(tag => listingTags.get(card).has(tag))).length;
+        checkbox.checked = selectedAreas.has(area);
+        checkbox.disabled = !checkbox.checked && count === 0;
+        checkbox.parentElement.hidden = !checkbox.checked && count === 0;
+        checkbox.parentElement.querySelector('.filter-count').textContent = '(' + count + ')';
+        checkbox.setAttribute('aria-label', displayLabel(area) + ': ' + count + ' מודעות');
+      }
+      areaSummary.textContent = !selectedAreas.size ? 'כל האזורים' : [...selectedAreas].map(displayLabel).join(', ');
+      clearAreas.hidden = !selectedAreas.size;
+      for (const [source, checkbox] of sourceCheckboxes) {
+        const count = cards.filter(card => matchesArea(card) && listingSources.get(card).has(source) &&
+          [...selectedTags].every(tag => listingTags.get(card).has(tag))).length;
+        checkbox.checked = selectedSources.has(source);
+        checkbox.disabled = !checkbox.checked && count === 0;
+        checkbox.parentElement.querySelector('.filter-count').textContent = '(' + count + ')';
+        checkbox.setAttribute('aria-label', displayLabel(source) + ': ' + count + ' מודעות');
+      }
+      sourceSummary.textContent = !selectedSources.size ? 'כל המקורות' : [...selectedSources].map(displayLabel).join(', ');
+      clearSources.hidden = !selectedSources.size;
+      const hasFilters = selectedTags.size || selectedAreas.size || selectedSources.size;
+      clearFilters.hidden = !hasFilters;
+      filterResult.textContent = 'תוצאות: ' + shown + ' מתוך ' + cards.length +
+        (selectedTags.size ? ' · ' + [...selectedTags].map(displayLabel).join(' + ') : '') +
+        (selectedSources.size ? ' · מקורות: ' + [...selectedSources].map(displayLabel).join(', ') : '') +
+        (selectedAreas.size ? ' · אזורים: ' + [...selectedAreas].map(displayLabel).join(', ') : '') + (!hasFilters ? ' · ללא סינון' : '');
+      const emptyMessage = panel.querySelector('.filter-empty');
+      emptyMessage.textContent = hasFilters ? 'אין במדור הזה מודעות המתאימות לתגיות, למקורות ולאזורים שנבחרו. אפשר לשנות את הבחירה או לנקות את הסינון.' : 'אין במדור הזה מודעות להצגה. דירות שסומנו ״לא מעוניין״ זמינות בכל הפרסומים.';
+      emptyMessage.hidden = !(hasFilters || allCards.length) || shown > 0;
+      for (const empty of panel.querySelectorAll('.grid > .empty')) empty.hidden = !!hasFilters || allCards.length > 0;
+    }
+    clearFilters.addEventListener('click', () => { selectedTags.clear(); selectedAreas.clear(); selectedSources.clear(); applyFilters(); rememberState(); });
+    function rememberState() {
+      savedState.original = originalWindow.position() || savedState.original;
+      try { sessionStorage.setItem(stateKey, JSON.stringify({tab: location.hash.slice(1), y: scrollY, original: savedState.original, tags: [...selectedTags], areas: [...selectedAreas], sources: [...selectedSources]})); } catch (_) {}
+    }
+    function selectTab(id, updateAddress = true) {
+      for (const button of buttons) button.setAttribute('aria-current', button.dataset.tab === id ? 'page' : 'false');
+      for (const panel of panels) panel.hidden = panel.id !== id;
+      const active = buttons.find(button => button.dataset.tab === id);
+      const nav = active?.closest('.tabs');
+      if (active && nav) { const item = active.getBoundingClientRect(); const bounds = nav.getBoundingClientRect(); nav.scrollLeft += item.left + item.width / 2 - bounds.left - nav.clientWidth / 2; }
+      if (updateAddress && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+      applyFilters(id);
+      rememberState();
+    }
+    document.documentElement.classList.add('interactive');
+    for (const image of document.querySelectorAll('.highlight-photo img')) {
+      const unavailable = () => {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'highlight-no-photo';
+        placeholder.textContent = 'התמונה אינה זמינה';
+        image.replaceWith(placeholder);
+      };
+      image.addEventListener('error', unavailable, {once: true});
+      if (image.complete && !image.naturalWidth) unavailable();
+    }
+    for (const button of buttons) button.addEventListener('click', event => {
+      event.preventDefault();
+      selectTab(button.dataset.tab);
+    });
+    function initializeCard(card) {
+    for (const gallery of card.querySelectorAll('[data-gallery]')) {
+      if (gallery.dataset.initialized) {
+        requestAnimationFrame(() => { if (gallery.isConnected) gallery.querySelector('.photo-track').scrollLeft = Number(gallery.dataset.slide || 0) * gallery.querySelector('.photo-track').clientWidth; });
+        continue;
+      }
+      gallery.dataset.initialized = 'true';
+      const track = gallery.querySelector('.photo-track');
+      const count = gallery.querySelector('.photo-count');
+      const update = () => {
+        const total = track.querySelectorAll('img').length;
+        if (!total) { gallery.remove(); return; }
+        if (track.clientWidth) gallery.dataset.slide = Math.max(0, Math.round(track.scrollLeft / track.clientWidth));
+        if (count) count.textContent = Math.min(total, Math.round(track.scrollLeft / (track.clientWidth || 1)) + 1) + ' / ' + total;
+        const controls = gallery.querySelector('.photo-controls');
+        if (controls) controls.hidden = total < 2;
+      };
+      for (const image of track.querySelectorAll('img')) image.addEventListener('error', () => { image.remove(); update(); });
+      for (const button of gallery.querySelectorAll('[data-photo-step]')) button.addEventListener('click', () =>
+        track.scrollBy({left: Number(button.dataset.photoStep) * track.clientWidth, behavior: 'smooth'}));
+      track.addEventListener('scroll', update, {passive: true});
+      update();
+    }
+    }
+    for (const panel of panels) if (panel.id !== 'originals') for (const card of panelCards.get(panel)) initializeCard(card);
+    ${report_favorites_js}
+    ${report_duplicates_js}
+    const requestedTab = window.location.hash.slice(1) || savedState.tab;
+    const firstAvailable = buttons.find(button => Number(button.dataset.count) > 0)?.dataset.tab || 'originals';
+    selectTab(panels.some(panel => panel.id === requestedTab) ? requestedTab : firstAvailable);
+    document.documentElement.classList.remove('loading-tabs');
+    originalWindow.render(true);
+    window.addEventListener('pagehide', rememberState);
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && savedState.tab === requestedTab) {
+      requestAnimationFrame(() => {
+        if (requestedTab === 'originals' && initialOriginalPosition) originalWindow.restore(initialOriginalPosition);
+        else window.scrollTo(0, savedState.y || 0);
+      });
+    }
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#health') { location.replace('health.html'); return; }
+      const id = window.location.hash.slice(1);
+      if (panels.some(panel => panel.id === id)) selectTab(id, false);
+    });
+  })();
+  </script>
+</body>
+</html>

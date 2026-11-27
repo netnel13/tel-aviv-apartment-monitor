@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "integer"},
+          "verdict": {"type": "string", "enum": ["match", "stretch", "possible", "reject"]},
+          "reason": {"type": "string"}
+        },
+        "required": ["id", "verdict", "reason"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["reviews"],
+  "additionalProperties": false
+}

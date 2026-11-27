@@ -1,0 +1,5 @@
+# Neighborhood extraction
+
+The `neighborhood` field is an open string, not a closed enum. Extract the actual neighborhood separately from `location_detail` (street, address, or landmark). Keep the established names `Lev HaIr`, `Old North`, `New North`, and `Florentin` for those four neighborhoods. For any other explicitly stated neighborhood, return its concise name in Hebrew, including neighborhoods outside the target search area. Never collapse a stated neighborhood into `Other`. Return `Unknown` when the neighborhood cannot be established reliably. Do not infer a neighborhood merely from a street, landmark, city name, nearby area, or a negated mention. For a post covering several different neighborhoods, use `Unknown` rather than choosing one arbitrarily.
+
+This vocabulary expansion affects extraction and display only. Suitability still follows the renter's target areas; naming a neighborhood does not make it eligible. Do not change the verdict to accommodate an outside area. All other structured enums keep their defined values.

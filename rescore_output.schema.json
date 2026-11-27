@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "match",
+              "stretch",
+              "possible",
+              "reject"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "deal_quality": {
+            "type": "string",
+            "enum": [
+              "strong",
+              "fair",
+              "uncertain",
+              "weak"
+            ]
+          },
+          "fit_summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "verdict",
+          "reason",
+          "deal_quality",
+          "fit_summary"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "reviews"
+  ],
+  "additionalProperties": false
+}
