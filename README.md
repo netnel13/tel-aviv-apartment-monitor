@@ -16,19 +16,79 @@ Settings in `renter_preferences.md` are examples to customize. No source collect
 - A Telegram bot and private chat only if you want alerts or bot controls.
 - Node.js is optional: it enables a JavaScript unit harness and the legacy-feed Axios helper. The normal Yad2 map collector uses Python HTTPX.
 
-## Setup
+## Quick start: fresh clone to first report
+
+Run these commands in Terminal on your Mac. Prerequisites above must already be installed.
+
+### 1. Clone and install
 
 ```sh
+git clone https://github.com/netnel13/tel-aviv-apartment-monitor.git
+cd tel-aviv-apartment-monitor
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 # Fresh checkout only; preserve an existing .env.
 cp .env.example .env
 ```
 
-1. Customize `renter_preferences.md`: area, whole-apartment/long-term requirements, rooms, budget, stretch evidence, and any move-in preference. The example uses Tel Aviv areas and a ₪7,500 target / ₪8,000 stretch ceiling.
-2. Add accessible Facebook group URLs to `groups.txt`, one per line. The public file is intentionally empty.
-3. Optionally configure `APARTMENT_MONITOR_DATA_DIR` in `.env`. Without it, data is stored under `~/Library/Application Support/TelAvivApartmentMonitor/`.
-4. For Telegram, create a bot through BotFather and set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and `TELEGRAM_BOT_USERNAME` locally. Send your bot a message, then use `telegram-chat-id` while no listener is running to find the private chat ID. Never paste credentials into source files.
+Run every later command from this repository folder. Activation with `source .venv/bin/activate` is optional because the commands below use the virtual environment's Python explicitly.
+
+### 2. Check Codex sign-in
+
+```sh
+codex login status
+# If not signed in:
+codex login
+```
+
+Complete the sign-in shown by Codex, then run `codex login status` again. `codex` must be available on PATH. AI review uses the CLI's configured/default model unless you set an accessible `APARTMENT_REVIEW_MODEL` and optional `APARTMENT_REVIEW_REASONING_EFFORT` in `.env`. Signing into Codex does not sign into Facebook.
+
+### 3. Configure your search
+
+Open these local files in your editor:
+
+| File | Required edits |
+| --- | --- |
+| `groups.txt` | Add at least one actual Facebook group URL you can access, one per line. The public file has comments only; an empty list stops the combined run before collection. |
+| `renter_preferences.md` | Replace the example areas, budget, rooms, lease-duration policy and move-in preference with your criteria. |
+| `.env` | Keep it private. Optional: set `APARTMENT_MONITOR_DATA_DIR` to your chosen local data folder. Leave Telegram fields empty to run without Telegram. |
+
+The example criteria use Tel Aviv areas and a ₪7,500 target / ₪8,000 stretch ceiling. **Yad2's collection bounds are separate:** the default map request uses Tel Aviv city 5000, rent up to ₪8,000 and 2–12 rooms. Editing the AI preferences alone does not expand those request bounds; a different city or wider collection range needs a collector change. Facebook preferences are applied after capture.
+
+Without a data-directory override, the database, browser profile and reports go to `~/Library/Application Support/TelAvivApartmentMonitor/`. Nothing private needs to be committed to Git.
+
+For optional Telegram setup, create a bot through BotFather and set `TELEGRAM_BOT_TOKEN` locally. Send the bot a message, run `.venv/bin/python -m apartment_monitor telegram-chat-id` while no listener is running, and save the resulting private chat ID in `TELEGRAM_CHAT_ID`. Set `TELEGRAM_BOT_USERNAME` to your own bot's username without `@`. Starting the command listener is a separate opt-in step under [Telegram controls](#telegram-controls).
+
+### 4. Run the first scan
+
+```sh
+.venv/bin/python -m apartment_monitor run
+```
+
+This makes real source requests, saves captures, uses Codex capacity for uncached reviews, and sends qualifying alerts if Telegram is configured. A visible dedicated Chrome window opens for Facebook. If prompted, sign in there manually, wait for the group feed, return to Terminal, and press Enter. Keep that Chrome window open while collection runs. On first use, Selenium Manager may download a compatible driver.
+
+**Finished means:** Terminal prints `Combined run complete`, and the generated HTML report opens in your default browser. The report summary lists matches, stretch picks and Worth checking. Zero matches is a valid result; missing source access or partial coverage is shown separately. The command is one pass and exits; it does not enable recurring scans or the Telegram listener.
+
+### 5. Find the report or run again
+
+With the default data folder, open the latest saved report without scanning, reviewing or sending anything:
+
+```sh
+open "$HOME/Library/Application Support/TelAvivApartmentMonitor/report.html"
+```
+
+If you configured another data folder, open `report.html` there instead. The terminal also prints the exact report path. `health.html` beside it contains coverage and operational snapshots. The report does not auto-refresh.
+
+To stop, press Ctrl+C or close the scanner's Chrome window. Run the same command again to resume unfinished work, or start a new scan if the previous run completed. `run-status` shows progress without collecting or calling AI. The `report` command is **not** just an HTML opener: it can call AI and send alerts.
+
+### Common first-run blockers
+
+- **`codex: command not found` / login failure:** install the CLI, make it available on PATH and complete `codex login`; do not put login tokens into source files.
+- **“Add at least one Facebook Group URL”:** edit `groups.txt`; example comments do not count as a configured group.
+- **“Already running” / profile locked:** let the other scan finish or close the project's other Chrome session; do not delete profile/lock data to force concurrent use.
+- **Login, membership or security check:** complete sign-in/checks manually, or join the group and rerun when accessible. There is no bypass.
+- **AI review stopped:** fix the reported model/access/quota issue, then use `review-pending` or resume `run`; saved captures and successful reviews remain.
+- **Yad2 cap/error:** Facebook collection can continue. Consult `health.html`; a cap is partial coverage, not proof all new listings were collected.
 
 ## Run manually
 

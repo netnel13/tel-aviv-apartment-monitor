@@ -4,6 +4,14 @@
 
 Read README before changing commands, source integrations, deployment, or owner state. Inspect `git status --short` and `git branch -vv` first. This is a sanitized public source snapshot; private data/history/configuration is not part of this repository. Use the actual checkout path and an existing local virtual environment where available.
 
+## Running and verifying a user-requested scan
+
+For a fresh checkout or setup problem, follow README's [Quick start](README.md#quick-start-fresh-clone-to-first-report) in order: prerequisites, virtual environment/dependencies, Codex sign-in, a nonempty `groups.txt`, preferences, optional private `.env`, then the scan. Use the user's existing environment/configuration when present. Report the specific missing prerequisite instead of replacing credentials or starting unrelated services.
+
+From the repo root, `.venv/bin/python -m apartment_monitor run` is the full flow; `./run-scan.command` wraps it with macOS `caffeinate`. The same command resumes unfinished work. Inspect `run-status` before choosing `--fresh`; preserve the unfinished plan unless a fresh pass is intended. First Facebook sign-in is manual in the dedicated Chrome window, followed by Enter in Terminal when prompted. If user input is required, describe that exact action; do not claim the scan completed.
+
+After a requested run, verify its exit/result and saved `run-status`, report the actual counts and any unavailable groups/caps/review errors, and point to the printed report path. A clean exit does not guarantee complete source coverage. With default settings, reports are in `~/Library/Application Support/TelAvivApartmentMonitor/`; `.env` may select another directory. Opening the existing HTML is sufficient when the user only wants to view it. Code/doc checks are not authorization for a real scan, Telegram send, recurring schedule or listener startup.
+
 ## Workflow
 
 - `cli.py` and `workflow.py` coordinate combined Yad2 + Facebook runs, resumable collection steps, favorite revisits, AI reviews and reports. A manual run does not enable a scheduler.
